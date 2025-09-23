@@ -12,7 +12,7 @@ function RootComponent() {
   return (
     <React.Fragment>
       <Header />
-      <div className=" flex min-h-screen">
+      <div className="flex min-h-screen w-full">
         <Outlet />
       </div>
       <Footer />

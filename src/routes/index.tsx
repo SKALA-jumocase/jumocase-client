@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import UserInfoForm from "../shared/components/UserInfoForm";
 import TraditionalDrinkRecommendation from "../shared/components/TraditionalDrinkRecommendation";
+import Modal from "../shared/components/modal"; // Import the Modal component
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
@@ -26,6 +27,7 @@ interface TraditionalDrink {
 }
 
 function RouteComponent() {
+  const [showPrivacyModal, setShowPrivacyModal] = useState(true); // State to control modal visibility
   const [currentStep, setCurrentStep] = useState<"userInfo" | "recommendation" | "complete">(
     "userInfo",
   );
@@ -47,6 +49,14 @@ function RouteComponent() {
     setSelectedDrink(null);
     setCurrentStep("userInfo");
   };
+
+  const handleAgreePrivacy = () => {
+    setShowPrivacyModal(false);
+  };
+
+  if (showPrivacyModal) {
+    return <Modal isOpen={showPrivacyModal} onClose={() => {}} onAgree={handleAgreePrivacy} />;
+  }
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-12">
